@@ -42,8 +42,12 @@ mean a short outage does not guarantee firing: keep the bounded lab duration
 and inspect the actual alert state rather than assuming delivery.
 
 In Alertmanager at `http://localhost:19093`, create a short silence matching the
-specific alert name. Inspect its suppressed state. Expire the silence and
-observe delivery resume if the alert is still firing. Recover Flight, create
+specific alert name. Inspect its suppressed state. A silence created while the
+alert is still pending holds back its first notification; expiring it releases
+that notification at the next group flush. An alert delivered *before* the
+silence is not resent on expiry until `repeat_interval` (1h) passes, because its
+group has not changed. `amtool` is not in `mise.toml`; run it in the Pod with
+`kubectl -n apollo-observability exec deploy/alertmanager -- amtool --alertmanager.url=http://127.0.0.1:9093 silence query`. Recover Flight, create
 and cancel a booking, then wait for rule windows to clear and require a
 `resolved` payload at the local receiver. A Ready Alertmanager alone is not proof.
 

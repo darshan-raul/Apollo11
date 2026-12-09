@@ -91,3 +91,20 @@ HTTP latency. Inspect CPU, request rate, and dropped iterations alongside p95.
 
 Explain: which variable changed, which stayed fixed, why warming is separate
 from measurement, and whether the data supports enabling the cache.
+
+## Other scripts in this folder
+
+- `capacity.js`: the normal-policy capacity ramp described in
+  [PERFORMANCE.md](../PERFORMANCE.md). It uses one route, so it mostly measures
+  cache hits.
+- `routes.js`: a learner example with a ramping open-loop scenario across the
+  six seeded routes and `DAYS` dates. It has per-route tags and thresholds,
+  separate HIT/MISS latency trends, `abortOnFail` on errors, and a
+  `handleSummary` that writes `routes-summary.json`. The docs page "Operate:
+  k6 load tests" explains it step by step. `k6 inspect k6/routes.js` shows its
+  options without sending traffic.
+
+When you read `--summary-export` or `handleSummary` JSON with `jq`, k6 only
+records `dropped_iterations` when something was dropped. On a clean run the
+key is missing, so use `(.dropped_iterations.count // 0)` instead of a bare
+path that prints `null`.

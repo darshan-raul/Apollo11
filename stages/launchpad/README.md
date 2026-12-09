@@ -64,6 +64,14 @@ password because Compose embeds it in database URLs. `.env` is ignored by Git;
 `.env.example` documents only the required variable names. These remain local
 development credentials, not a production secret-management design.
 
+## Optional: containerise a service yourself first
+
+`learner-work/launchpad/` has an Author-Before-Bootstrap lab: write the
+multi-stage `Dockerfile`, `.dockerignore` and a hardened Compose service for
+`search`, then check it with `bash learner-work/launchpad/check.sh` (add
+`--live` once this stack is running). The course page *Operate Docker and
+Compose* covers that lab plus rebuild, registry and fault-drill tasks.
+
 ## 1. Read the application shape
 
 ```text
@@ -100,6 +108,15 @@ If a container exits or repeatedly restarts, inspect it before changing it:
 docker compose ps --all
 docker compose logs --tail=80 identity identity-db
 ```
+
+Services react differently to an unreachable database. `identity` exits
+during startup, so it shows `Restarting`. The Go services retry for 15 seconds
+and keep running, so they show `Up (unhealthy)` and `/readyz` returns 503.
+
+If `up` fails with `port is already allocated` or `address already in use`,
+find the holder with `docker ps --filter publish=<port>` (containers) and
+`ss -ltnp 'sport = :<port>'` or `lsof -nP -iTCP:<port> -sTCP:LISTEN` (host
+processes).
 
 ## 3. Prove the system works
 

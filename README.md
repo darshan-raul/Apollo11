@@ -338,7 +338,8 @@ Run [`cloud-provider-kind`](https://github.com/kubernetes-sigs/cloud-provider-ki
 
 ```bash
 cd stages/launchpad
-docker compose up
+cp -n .env.example .env          # required: Compose refuses to start without it
+docker compose up --build --wait -d
 ```
 
 ---

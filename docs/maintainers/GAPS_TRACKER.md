@@ -168,6 +168,60 @@ settings), G4/G10b/G12 (approval for deletions), G6c (policy decision).
 | G35 | Argo CD verifiers checked before GitOps converged | A | Stage 5–7 Argo | P1 | done 2026-10-24 | — | — |
 | G36 | Argo CD teardown strands the argocd namespace on pending finalizers | A | Stage 5–7 Argo | P1 | open | — | 2 |
 | G37 | Stage 6/7 Argo CD layout does not converge on a 6-core / 16 GB host | A | Stage 6–7 Argo | P1 | open | — | 2 |
+| G38 | Re-include new learner-work files in `.gitignore` (Launchpad lab, Stage 1 `mystery-faults.sh`) | A | Launchpad, Stage 1 | P1 | done 2026-12-08 | — | — |
+| G39 | `apollo doctor` does not check Launchpad ports | A | Launchpad / CLI | P2 | open | — | 2 |
+| G40 | `apollo stage up launchpad` fails (no `apply.sh`) | A | Launchpad / CLI | P2 | open | — | 2 |
+| G41 | CLI stage catalog lists Ignition before Launchpad | A | CLI | P3 | open | — | Optional |
+| G42 | Doctor FixHint says "Stage 0 compose labs" | A | CLI | P3 | open | — | Optional |
+| G43 | Launchpad–Stage 4 Dockerfiles bake a `DATABASE_URL` credential default | A | Launchpad–Stage 4 | P2 | open | — | 2 |
+| G44 | Launchpad `verify.sh` assumes a healthy stack | A | Launchpad | P3 | open | — | Optional |
+| G45 | Live-verify the `docs/operate/` handbooks and the Launchpad lab | A, D | All | P1 | open | — | 2 |
+| G46 | Stage 2 `fault-drill.sh` uses the deprecated Endpoints API | A | Stage 2 | P3 | open | — | Optional |
+| G47 | Stage 5 Argo CD DEMO promotion and rollback recipes do not work | A | Stage 5 Argo | P2 | open | — | 2 |
+| G48 | Stage 5 chart `imagePullSecrets` is never consumed | A | Stage 5 | P2 | open | — | 2 |
+| G49 | Stage 5 dev Application `PruneLast` comment is wrong | A | Stage 5 Argo | P3 | open | — | Optional |
+| G50 | Dead Kustomize base files in Stage 5 | A | Stage 5 | P3 | open | — | Optional |
+| G51 | `apollo11-prod` pins an unpublished `v1.0.0` tag | A | Stage 5–7 Argo | P2 | open | — | 2 |
+| G52 | Loki retention never deletes chunks | A | Stage 6–7 | P2 | open | — | 2 |
+| G53 | identity labels unmatched routes with the raw URL path | A | Stage 6–7 code | P2 | open | — | 2 |
+| G54 | Alertmanager has no config reloader | A | Stage 6–7 | P2 | open | — | 2 |
+| G55 | `amtool` not installed by the toolchain | A | Toolchain | P3 | open | — | Optional |
+| G56 | No alert for a target that disappears | A | Stage 6–7 | P2 | open | — | 2 |
+| G57 | Prometheus 30d retention on a 1Gi PVC without `retentionSize` | A | Stage 6–7 | P2 | open | — | 2 |
+| G58 | Observability stack is not meta-monitored | A | Stage 6–7 | P3 | open | — | Optional |
+| G59 | No Grafana dashboard shows the booking SLO recording rules | A | Stage 6–7 | P3 | open | — | Optional |
+| G60 | Trace-viewer panel may render empty | A | Stage 6–7 | P2 | open | — | 2 |
+| G61 | Tempo service map configured but always empty | A | Stage 6–7 | P3 | open | — | Optional |
+| G62 | OTel Collector DaemonSet Service is not node-local | A | Stage 6–7 | P3 | open | — | Optional |
+| G63 | Tempo config comment says 5Gi PVC; values set 1Gi | A | Stage 6–7 | P3 | open | — | Optional |
+| G64 | booking client spans miss error status and embed IDs in names | A | Stage 6–7 code | P2 | open | — | 2 |
+| G65 | No cardinality fault drill in Stage 6 | A | Stage 6 | P3 | open | — | Optional |
+| G66 | Stage 6 learner exercise re-creates a shipped ServiceMonitor | A | Stage 6 | P2 | open | — | 2 |
+| G67 | `helm upgrade` resets `search` replicas while the HPA is active | A | Stage 7 | P1 | open | — | 2 |
+| G68 | VPA advice cannot be applied to `search` alone | A | Stage 7 | P2 | open | — | 2 |
+| G69 | Only `search` can be autoscaled; HPA `behavior` hard-coded | A | Stage 7 | P3 | open | — | Optional |
+| G70 | Stage 7 `verify.sh --env dev` fails after `apply.sh --with-vpa` | A | Stage 7 | P2 | open | — | 2 |
+| G71 | `scaling-lab.sh` does not prove spread across workers | A | Stage 7 | P2 | open | — | 2 |
+| G72 | `scaling-lab.sh` restore hard-codes the scale-down policy | A | Stage 7 | P3 | open | — | Optional |
+| G73 | Redis has no `maxmemory` under a 128Mi limit | A | Stage 7 | P2 | open | — | 2 |
+| G74 | No cAdvisor/kube-state-metrics for PERFORMANCE.md questions | A | Stage 7 | P3 | open | — | Optional |
+| G75 | Stage 7 learner compare step always shows a diff | A | Stage 7 | P3 | open | — | Optional |
+| G76 | k6 capacity test measures cache hits only | A | Stage 7 | P3 | open | — | Optional |
+| G77 | EKS root module never declares its modules; v20/v21 argument names mixed | A | EKS | P2 | open | — | 2 |
+| G78 | EKS Pod Identity association for the agent itself is wrong | A | EKS | P3 | open | — | Optional |
+| G79 | EKS StorageClass comment overstates the gap | A | EKS | P3 | open | — | Optional |
+| G80 | EKS residue queries match by name substring | A | EKS | P3 | open | — | Optional |
+| G81 | Stage 9 README still describes removed files | A | Stage 9 | P3 | open | — | Optional |
+| G82 | Promote `docs/operate/` security/cloud labs into scripted stage labs | A | Stage 8–9 | P3 | open | — | Optional |
+| G83 | Style guide says the exercise/lab format was retired | D | Docs | P3 | open | — | Optional |
+| G84 | Deferred: cert-manager self-signed/CA issuer lab (SEC-16) | A, D | Stage 9 | P2 | open | — | 2 |
+| G85 | Deferred: cluster upgrade drill (SEC-15) | A, D | Stage 9 | P2 | open | — | 2 |
+| G86 | Deferred: Stage 3 scripted blind fault drill (STO-2) | A | Stage 3 | P1 | open | — | 2 |
+| G87 | Deferred: Argo CD app-of-apps and sync-wave lab (DEL-11) | A | Stage 5 Argo | P2 | open | — | 2 |
+| G88 | Deferred: custom-metrics HPA lab | A | Stage 7 | P3 | open | — | Optional |
+| G89 | Deferred: PriorityClass preemption exercise (STO-7) | A | Stage 4 | P2 | open | — | 2 |
+| G90 | Deferred: Stage 10 missions (Argo Rollouts, Linkerd, Chaos Mesh) | A, D | Stage 10 | P3 | open | — | Optional |
+| G91 | Bump the docs source pin to include the new learner-work and k6 files | D | All | P1 | open | — | 2 |
 
 Dependency check: every ID in **Depends on** exists in this table, and the
 graph has no cycles. Longest chain: G17 → G1f → G7a → G7b → G7c → G7d → G8c →
@@ -1131,6 +1185,69 @@ docs checks.
   documents both in `--help`; `test/review/test_safety.py` covers the flag for
   one script per stage.
 
+## 2026-12 operator-competency review follow-ups (G38–G91)
+
+Found by 2026-12 operator-competency review (eight curriculum reviewers, 2026-12-07; evidence labels: [code] unless stated). The reviewers changed docs only; every row below is a code or lab follow-up they left open, plus the doc gaps they deferred. Line numbers are as read on 2026-12-07; confirm on the current HEAD before starting (pickup protocol step 3).
+
+| ID | Title | Repo | Pri | Status | Evidence | Proposed fix |
+|---|---|---|---|---|---|---|
+| G38 | Re-include new learner-work files in `.gitignore` (Launchpad lab, Stage 1 `mystery-faults.sh`) | A | P1 | done 2026-12-08 | `.gitignore:16-29` (only `learner-work/stage*/` was re-included, so `learner-work/launchpad/` and `learner-work/stage1/mystery-faults.sh` were ignored) | Re-include `learner-work/launchpad/{README.md,starter/,solution/,check.sh}` and `learner-work/stage*/mystery-faults.sh`. Present at `4221e7e`; keep the rule if the files move. |
+| G39 | `apollo doctor` does not check Launchpad ports | A | P2 | open | `cli/internal/doctor/checks.go:60` (`apolloPorts` lists only kind ports) | Add `3000, 8080, 8081, 8082, 8083, 8084`, or a separate "Launchpad ports" check. |
+| G40 | `apollo stage up launchpad` fails (no `apply.sh`) | A | P2 | open | `cli/cmd/apollo/stage.go:90-114` (`bringUpStage`); `stage switch` around line 188 | Special-case `launchpad` to run `docker compose -f stages/launchpad/docker-compose.yml up --build --wait -d` and `down` when leaving; or add `stages/launchpad/scripts/up.sh`/`down.sh` (discovered by `registry.go:112,123`). |
+| G41 | CLI stage catalog lists Ignition before Launchpad | A | P3 | open | `cli/internal/stage/registry.go:32-33` | Swap the entries to match the course order Launchpad → Ignition. |
+| G42 | Doctor FixHint says "Stage 0 compose labs" | A | P3 | open | `cli/internal/doctor/checks.go:194` | Rename to "Launchpad". |
+| G43 | Launchpad–Stage 4 Dockerfiles bake a `DATABASE_URL` credential default | A | P2 | open | `stages/launchpad/code/{booking,flight}/Dockerfile:22` (also Stages 1–4); visible via `docker history` | Drop the `ENV DATABASE_URL=…` line as Stage 5 does (apps default via `getEnv`); update the Launchpad docs that show it. Relates to G6b. |
+| G44 | Launchpad `verify.sh` assumes a healthy stack | A | P3 | open | `stages/launchpad/scripts/verify.sh` | Add a short wait loop or a `docker compose up --wait`-style precheck with a clear "not healthy yet" message. |
+| G45 | Live-verify the `docs/operate/` handbooks and the Launchpad lab | A, D | P1 | open | All 26 `apollo11-docs/docs/operate/*.md` pages carry `:::caution[Unverified]`; containers reviewer lists unrun claims (`docker kill` vs `restart: always`, identity exit code 3, port-clash and nginx `[emerg]` strings, image sizes) | Run each page end to end on kind/Compose, record evidence under `verification-runs/`, correct outputs, remove the banners; run `bash learner-work/launchpad/check.sh --live --solution`. |
+| G46 | Stage 2 `fault-drill.sh` uses the deprecated Endpoints API | A | P3 | open | `stages/stage2/scripts/fault-drill.sh:272` (`kube get endpoints identity`) | Query `endpointslice -l kubernetes.io/service-name=identity` and read `.endpoints[?(@.conditions.ready==true)]`. |
+| G47 | Stage 5 Argo CD DEMO promotion and rollback recipes do not work | A | P2 | open | `stages/stage5/argocd/DEMO.md` §6.2 edits `values-dev.yaml` `image.tag`, overridden by the Application `image.tag` parameter (`applications/dev.yaml:54-57`); §6.3 `argocd app rollback apollo11-dev` is refused while auto-sync is on | Promote by changing the Application parameter (or drop the parameter and use valueFiles); for rollback use `git revert` or disable auto-sync first. |
+| G48 | Stage 5 chart `imagePullSecrets` is never consumed | A | P2 | open | `stages/stage5/helm/apollo11/values.yaml` (`imagePullSecrets: []`); no template references it | Render `imagePullSecrets` in the Pod templates (and in Stages 6–7), or remove the key. |
+| G49 | Stage 5 dev Application `PruneLast` comment is wrong | A | P3 | open | `stages/stage5/argocd/applications/dev.yaml:87` (`PruneLast=true # prune BEFORE create`) | Fix the comment to "prune after other resources sync" (the Stage 7 copy is correct). |
+| G50 | Dead Kustomize base files in Stage 5 | A | P3 | open | `stages/stage5/overlays/base/apps/*.yaml`, `overlays/base/ui/*` not referenced by `overlays/base/kustomization.yaml` | Delete them (approval gate as for G4) or reference them. |
+| G51 | `apollo11-prod` pins an unpublished `v1.0.0` tag | A | P2 | open | `stages/stage5/argocd/applications/prod.yaml:38-39` (`image.tag=v1.0.0`); no release tag exists (G15 note) | Tag and publish `v1.0.0`, or pin prod to a published `sha-<commit>` tag; until then document the expected `Degraded` as a diagnosis drill. Relates to G6c. |
+| G52 | Loki retention never deletes chunks | A | P2 | open | `stages/stage6/helm/apollo11/templates/observability/loki/config.yaml:41-42` (`retention_period` set, no `compactor` with `retention_enabled`) | Add `compactor: {working_directory: /var/loki/compactor, retention_enabled: true, delete_request_store: filesystem}`; also Stage 7 and `overlays/base/generated.yaml`. |
+| G53 | identity labels unmatched routes with the raw URL path | A | P2 | open | `stages/stage6/code/identity/main.py:192-193` | `path = getattr(route, "path", "unknown")`, matching the Go services (`booking/main.go:240-242`). |
+| G54 | Alertmanager has no config reloader | A | P2 | open | `stages/stage6/helm/apollo11/templates/observability/alerting.yaml:24-60` | Add a `prometheus-config-reloader`/`configmap-reload` sidecar, or move to the Operator `Alertmanager` CR + `AlertmanagerConfig`. |
+| G55 | `amtool` not installed by the toolchain | A | P3 | open | `mise.toml` (no amtool pin); docs use `kubectl exec … amtool` | Pin amtool to the Alertmanager version (v0.28.1), or keep the `kubectl exec` approach. Relates to G13. |
+| G56 | No alert for a target that disappears | A | P2 | open | `stages/stage6/helm/apollo11/templates/observability/prometheus/rules.yaml:85-95` (`up == 0` cannot fire without series) | Add per-job `absent(up{job="…"})` or `absent_over_time` rules. |
+| G57 | Prometheus 30d retention on a 1Gi PVC without `retentionSize` | A | P2 | open | `stages/stage6/helm/apollo11/templates/observability/prometheus/deployment.yaml:37-46` | Add `retentionSize: 800MB` (values key `observability.prometheus.retentionSize`). |
+| G58 | Observability stack is not meta-monitored | A | P3 | open | `stages/stage6/helm/apollo11/templates/observability/servicemonitors/` (no Prometheus, Alertmanager, Grafana, Loki, Tempo, Collector, Alloy targets) | Optionally ship an `observability-stack` ServiceMonitor (docs make it a learner task in `operate/prometheus.md` Task 3). |
+| G59 | No Grafana dashboard shows the booking SLO recording rules | A | P3 | open | `stages/stage6/helm/apollo11/templates/observability/grafana/` (dashboards); projected volume `grafana/deployment.yaml:81-98` | Ship `grafana-dashboard-slo` (reference JSON in `apollo11-docs/docs/operate/grafana.md`) and add it to the projected volume. |
+| G60 | Trace-viewer panel may render empty | A | P2 | open | `stages/stage6/helm/apollo11/templates/observability/grafana/dashboard-trace-viewer.yaml` (`type: traces` panel with a TraceQL search query) | Use a `table` panel for search results, or verify live. |
+| G61 | Tempo service map configured but always empty | A | P3 | open | `stages/stage6/helm/apollo11/templates/observability/grafana/datasources.yaml:51-52` (no Tempo `metrics_generator`) | Remove `serviceMap`, or enable the metrics generator with remote_write to Prometheus. |
+| G62 | OTel Collector DaemonSet Service is not node-local | A | P3 | open | `stages/stage6/helm/apollo11/templates/observability/otel-collector/daemonset.yaml:40-52` | Add `internalTrafficPolicy: Local` to the Service if node-local delivery is intended. |
+| G63 | Tempo config comment says 5Gi PVC; values set 1Gi | A | P3 | open | `stages/stage6/helm/apollo11/templates/observability/tempo/config.yaml:4` | Fix the comment. |
+| G64 | booking client spans miss error status and embed IDs in names | A | P2 | open | `stages/stage6/code/booking/main.go:341-378` | `span.SetStatus(codes.Error, …)` on transport errors and `resp.StatusCode >= 500`; name spans `HTTP GET` with `url.full` as an attribute. |
+| G65 | No cardinality fault drill in Stage 6 | A | P3 | open | `stages/stage6/scripts/fault-drill.sh` | Add `identity-path-cardinality` (404 scan; verify via `count(http_requests_total{service="identity"})`). |
+| G66 | Stage 6 learner exercise re-creates a shipped ServiceMonitor | A | P2 | open | `learner-work/stage6/README.md` (the `flight` ServiceMonitor already ships in the chart; never applied live) | Re-target to an unmonitored component (Loki/Tempo) and add a `--live` mode that applies and checks `/api/v1/targets`. |
+| G67 | `helm upgrade` resets `search` replicas while the HPA is active | A | P1 | open | `stages/stage7/helm/apollo11/templates/apps/search.yaml:30` (`replicas:` rendered even when `autoscaling.search.enabled`) | Wrap in `{{- if not .Values.autoscaling.search.enabled }}`; same for any app with an HPA; keep the Argo `ignoreDifferences`. |
+| G68 | VPA advice cannot be applied to `search` alone | A | P2 | open | `stages/stage7/helm/apollo11/values.schema.json` (`definitions.app.properties.tier.enum`), `values.yaml:211,224` (search and flight share `tier: default`) | Allow an optional `apps.<name>.resources` override, or validate tiers in `_helpers.tpl` instead of an enum; update the `search-vpa.yaml` comment. |
+| G69 | Only `search` can be autoscaled; HPA `behavior` hard-coded | A | P3 | open | `stages/stage7/helm/apollo11/templates/autoscaling/search-hpa.yaml` | Loop over `.Values.autoscaling` entries with optional `behavior` in values. |
+| G70 | Stage 7 `verify.sh --env dev` fails after `apply.sh --with-vpa` | A | P2 | open | `stages/stage7/scripts/verify.sh:736-741` | Accept `--with-vpa` (or detect `vpa-recommender`) and check `updateMode=Off` instead of failing. |
+| G71 | `scaling-lab.sh` does not prove spread across workers | A | P2 | open | `stages/stage7/scripts/scaling-lab.sh:240-245` (checks only `readyReplicas > minReplicas`) | After scale-out, assert ≥2 distinct `nodeName`s for `app=search`. |
+| G72 | `scaling-lab.sh` restore hard-codes the scale-down policy | A | P3 | open | `stages/stage7/scripts/scaling-lab.sh:86-87` (`restore_hpa`) | Save `.spec.behavior.scaleDown` as a JSON annotation, like target and window. |
+| G73 | Redis has no `maxmemory` under a 128Mi limit | A | P2 | open | `stages/stage7/helm/apollo11/templates/infra/redis.yaml:69-77` | Add `--maxmemory 100mb --maxmemory-policy volatile-lru`; update the cache-aside docs table. |
+| G74 | No cAdvisor/kube-state-metrics for PERFORMANCE.md questions | A | P3 | open | `stages/stage7/helm/apollo11/templates/observability` (no kubelet/cAdvisor ServiceMonitor, no kube-state-metrics) | Add them, or document the manual sampling loop in PERFORMANCE.md as the supported method. |
+| G75 | Stage 7 learner compare step always shows a diff | A | P3 | open | `learner-work/stage7/README.md` (compare step; chart adds `apollo11.labels`) | Compare `yq '.spec'` on both sides, or tell learners label-only diffs are expected. |
+| G76 | k6 capacity test measures cache hits only | A | P3 | open | `stages/stage7/k6/capacity.js:74` (single fixed route) | Reuse the `ROUTES`/`DATES` pattern from `k6/routes.js`. |
+| G77 | EKS root module never declares its modules; v20/v21 argument names mixed | A | P2 | open | `stages/eks/terraform/` (`outputs.tf:20-52`, `providers.tf:10-16`; `cluster/eks.tf`); docs `eks.md` defects 6–7 | Add root `module` blocks for network/cluster/storage/gateway (or flatten), rename `cluster_addons` → `addons` and `cluster_security_group_additional_rules` → `security_group_additional_rules`, add `terraform validate` to CI. Relates to G8b, G8c. |
+| G78 | EKS Pod Identity association for the agent itself is wrong | A | P3 | open | `stages/eks/terraform/cluster/pod-identity.tf`; `addons.tf` (`service_account_role_arn`) | Drop the `eks-pod-identity-agent` association (it uses the node role); use `pod_identity_association` on add-ons whose roles trust `pods.eks.amazonaws.com`. |
+| G79 | EKS StorageClass comment overstates the gap | A | P3 | open | `stages/eks/terraform/storage/storageclass.tf` comment and `stages/eks/README.md` ("no StorageClass at all") | Say "no default CSI-backed StorageClass". |
+| G80 | EKS residue queries match by name substring | A | P3 | open | `stages/eks/README.md` residue queries | Filter by ownership tags (`elbv2.k8s.aws/cluster`, `kubernetes.io/created-for/pvc/*`). |
+| G81 | Stage 9 README still describes removed files | A | P3 | open | `stages/stage9/README.md:13` ("Do not apply the files currently in this directory"; `code/`, `k8s/`, Terraform removed in `18c887e`) | Rewrite as a plan-only README. |
+| G82 | Promote `docs/operate/` security/cloud labs into scripted stage labs | A | P3 | open | `apollo11-docs/docs/operate/{rbac-and-psa,network-policy-calico,secrets-vault-eso,kyverno-and-cosign,terraform-local,velero-backup-restore}.md` (manual, Unverified) | Add `stages/stage8/labs/<name>/{apply,verify,teardown}.sh` (Falco mission pattern) so CI on kind can verify them and the banners can go. |
+| G83 | Style guide says the exercise/lab format was retired | D | P3 | open | `apollo11-docs/maintenance/style-guide.md` ("Direction of travel") vs the new `docs/operate/` build → inspect → break → recover → explain → teardown pages | Add an "Operate pages" template section, or reconcile the rule. |
+| G84 | Deferred: cert-manager self-signed/CA issuer lab (SEC-16) | A, D | P2 | open | Only illustrative CRD-chain commands (`learn/cloud/local-to-cloud.md:34-40`, `stage-9.md:88-90`) | kind lab: install cert-manager → `ClusterIssuer` selfSigned → CA → `Certificate`; watch the `CertificateRequest`; state that ACME `Order`/`Challenge` cannot run locally. |
+| G85 | Deferred: cluster upgrade drill (SEC-15) | A, D | P2 | open | No upgrade exercise in Stages 1–9 | kind upgrade rehearsal (new node image, drain/replace nodes) with PDB checks. |
+| G86 | Deferred: Stage 3 scripted blind fault drill (STO-2) | A | P1 | open | Only Stages 2, 4 and 6 ship `scripts/fault-drill.sh`; storage debugging is symptom tables only (`stage-3.md:443-456`) | Add `stages/stage3/scripts/fault-drill.sh` with the Stage 4 CLI (`--list/--inject/--inject-id/--verify/--restore`), a "Blind troubleshooting" step in `stage-3.md`, and a LabCard line in `mission-data.md`. |
+| G87 | Deferred: Argo CD app-of-apps and sync-wave lab (DEL-11) | A | P2 | open | Apollo has no app-of-apps; waves/hooks are conceptual only | Add `argocd/root.yaml` pointing at `stages/stage5/argocd/applications`, show a Git edit to a child syncing without bootstrap, and add an ordered `sync-wave` example. |
+| G88 | Deferred: custom-metrics HPA lab | A | P3 | open | No `custom.metrics.k8s.io` adapter anywhere in Apollo11 (`stage-7.md:416` defers to Stage 11 KEDA) | Optional prometheus-adapter lab scaling `search` on request rate; debug via `kubectl get --raw /apis/custom.metrics.k8s.io/v1beta1`. |
+| G89 | Deferred: PriorityClass preemption exercise (STO-7) | A | P2 | open | Preemption is listed and grepped for but never induced (`stage-4.md:339-346`) | Fill a worker with low-priority filler Pods, `rollout restart deploy/booking`, observe `Preempted` events, clean up. |
+| G90 | Deferred: Stage 10 missions (Argo Rollouts, Linkerd, Chaos Mesh) | A, D | P3 | open | Stage 10 catalog lists them as planned; only CloudNativePG and Falco exist | Build each as `stages/stage10/missions/<name>/` with apply/verify/teardown, following the Falco pattern. Child of G9. |
+| G91 | Bump the docs source pin to include the new learner-work and k6 files | D | P1 | open | `apollo11-docs` pins `18c887e`; `learner-work/launchpad`, `learner-work/stage1/mystery-faults.sh`, `stages/stage7/k6/routes.js` are newer | Bump docs source pin to the Apollo11 revision containing learner-work/launchpad, learner-work/stage1/mystery-faults.sh, stages/stage7/k6/routes.js once merged; until then docs links to those files at the old pin 404. |
+
+Not given new IDs: Cosign signing in `.github/workflows/main.yml` (covered by G7d; update `apollo11-docs/docs/learn/security/secrets-and-supply-chain.md` when signing lands); labelling Stage 8/9 entries in `apollo11-docs/src/components/ToolMap/data.ts` as "(planned; standalone lab)" and adding Trivy (fold into G30).
+
 ## Reconciliation of the 2026-10-19 items (audit 2026-10-23)
 
 | Old ID | Disposition |
@@ -1153,7 +1270,7 @@ docs checks.
 | G14 | Done; reconfirmed. No new general alignment task; specific defects are G24 and G25. |
 | G15 | Kept; P2 → P0; "never observed" corrected to "observed failing". |
 | G16 | Done; fix reconfirmed in the chart. |
-| New | G17–G29 (see the summary table); G30–G37 added 2026-10-24. |
+| New | G17–G29 (see the summary table); G30–G37 added 2026-10-24; G38–G91 added 2026-12-08 (operator-competency review). |
 
 ## Phase coverage (2026-10-23)
 

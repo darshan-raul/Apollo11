@@ -80,9 +80,9 @@ kubectl api-resources
 The control plane stores desired state and makes placement decisions. The
 kubelet on the chosen node asks the container runtime to keep this Pod's
 container running. CoreDNS provides in-cluster name resolution, kindnet is the
-default CNI, and kube-proxy implements Service forwarding. NetworkPolicy
-enforcement is intentionally deferred until Stage 8 because kindnet does not
-enforce it.
+default CNI, and kube-proxy implements Service forwarding. Recent kind
+releases (v0.24+) ship kindnet with NetworkPolicy support; older ones ignore
+policies — check `kind version`. Apollo defines no NetworkPolicies until Stage 8.
 
 ```text
 kubectl

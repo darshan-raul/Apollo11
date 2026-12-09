@@ -165,7 +165,7 @@ kubectl create --raw "/api/v1/namespaces/apollo-airlines-apps/pods/${POD2}/evict
 EOF
 ```
 **Expected Observation:** The API server rejects the second eviction:
-`Error from server (TooManyRequests): Cannot evict pod as it would violate the pod disruption budget.`
+`Error from server (TooManyRequests): Cannot evict pod as it would violate the pod's disruption budget.`
 
 #### Experiment 3: Reversible Node Taint & Scheduling Gate
 Discover the first worker node dynamically, apply a `NoSchedule` taint, confirm an untolerated pod pinned to that node remains `Unschedulable`, then remove the taint and delete the probe pod:

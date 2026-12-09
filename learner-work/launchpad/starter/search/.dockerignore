@@ -1,0 +1,2 @@
+# TODO: keep VCS data, local secrets, logs and this build's own files out of the
+# build context. At minimum exclude .git and .env.

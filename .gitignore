@@ -19,3 +19,10 @@ learner-work/stage*/*
 !learner-work/stage*/starter/
 !learner-work/stage*/solution/
 !learner-work/stage*/check.sh
+!learner-work/stage*/mystery-faults.sh
+!learner-work/launchpad/
+learner-work/launchpad/*
+!learner-work/launchpad/README.md
+!learner-work/launchpad/starter/
+!learner-work/launchpad/solution/
+!learner-work/launchpad/check.sh

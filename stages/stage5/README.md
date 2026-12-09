@@ -129,10 +129,14 @@ controller bundles before applying the selected overlay.
 
 `.github/workflows/main.yml` (replaces the stock "Hello, world" stub):
 
-1. **Lint job** — `helm lint`, `helm template` smoke render, `kubectl kustomize build` for all 3 overlays, `shellcheck` on the scripts.
-2. **Build job** — Matrix build of all 6 service images using `docker/build-push-action@v6` with GHA cache. Frontend gets `VITE_*` URLs from `values.yaml` injected as build args.
-3. **Push job** — Only on `main` push or `v*` tag, push lowercase GHCR paths
-   with immutable `:sha-*`, `:latest` on main, and the actual `:v*` release tag.
+1. **Lint job** — runs `test/ci.sh`: `test/generated.py --check`, `helm lint`, `helm template` and `kubectl kustomize` for every environment of Stages 5–7, `argocd/scripts/validate.sh`, `go test -race`, the compare lab, and `shellcheck` on the scripts.
+2. **Build job** — 18-job matrix (6 services × Stages 5, 6, 7) using `docker/build-push-action@v6` with GHA cache, then a Trivy scan that fails on fixable HIGH/CRITICAL findings. Frontend gets `VITE_*` URLs from `values.yaml` injected as build args. On `main`/tag pushes the scanned image is saved as an artifact.
+3. **Publish job** — Only on `main` push or `v*` tag: loads the scanned artifact and pushes lowercase GHCR paths
+   with `:sha-<7-char commit>`, `:latest` on main, and the actual `:v*` release tag. Images are single-platform (amd64).
+
+Nothing in the workflow writes back to Git; promoting an image is a manual commit.
+In a fork, change `IMAGE_PREFIX` to your own lowercase namespace or the publish
+job fails with `denied`.
 
 No deploy step — ArgoCD (separate tooling, see section 4 below) handles deploys from GHCR.
 
@@ -141,7 +145,7 @@ No deploy step — ArgoCD (separate tooling, see section 4 below) handles deploy
 `argocd/` (see `argocd/README.md` for the full architecture and
 `argocd/DEMO.md` for the step-by-step walkthrough):
 
-1. **Platform layer** — one shared GatewayClass/MetalLB pool plus dedicated
+1. **Platform layer** — one shared GatewayClass/MetalLB pool, PriorityClasses, plus dedicated
    dev, staging, and prod namespace pairs.
 2. **AppProject** `apollo-airlines` — security boundary restricting tenant
    Applications to those six namespaces and denying cluster-scoped resources.
@@ -156,6 +160,27 @@ No deploy step — ArgoCD (separate tooling, see section 4 below) handles deploy
 The ArgoCD module is **optional** — `apply.sh` + the CI workflow alone
 are a complete Stage 5. ArgoCD is the production delivery layer for
 clusters that have one.
+
+Behaviour to know before operating it:
+
+- **Parameters beat value files.** Each Application sets `image.repository`,
+  `image.tag`, the namespaces and platform toggles as `helm.parameters`, and
+  Argo CD ranks parameters above `valueFiles`. Editing `image.tag` in
+  `values-<env>.yaml` changes nothing under Argo CD; change the parameter in
+  `argocd/applications/<env>.yaml`. (`argocd/DEMO.md` §6.2 edits the values
+  file; that step has no effect.)
+- **Applications are not GitOps-managed.** `bootstrap.sh` applies them with
+  `kubectl`, so re-run it after editing `argocd/applications/*.yaml`.
+- **No rollback while auto-sync is on.** `argocd app rollback apollo11-dev`
+  fails with `rollback cannot be initiated when auto-sync is enabled`
+  (`argocd/DEMO.md` §6.3 assumes otherwise). Revert Git, or run
+  `argocd app set apollo11-dev --sync-policy none` first.
+- **Prod's `v1.0.0` image does not exist yet**, so syncing `apollo11-prod`
+  unchanged ends `Degraded` with `ImagePullBackOff`.
+
+Hands-on guides with expected output and break/fix drills live on the course
+site: Operate Helm, Operate Kustomize, Operate GitHub Actions CI and Operate
+Argo CD (`docs/operate/` in the apollo11-docs repo).
 
 ---
 

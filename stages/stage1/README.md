@@ -100,16 +100,25 @@ breaks. Syntax validation alone cannot prove this relationship.
 
 ### 2. Author before bootstrap (`learner-work/stage1/`)
 
-Before deploying the full fleet, practice authoring the `booking` ConfigMap,
-Deployment, and ClusterIP Service in `learner-work/stage1/` (see
+Before deploying the full fleet, practice authoring a ConfigMap, Deployment,
+and ClusterIP Service for `booking-lab`, a second copy of booking with its own
+names and labels, in `learner-work/stage1/` (see
 [`learner-work/stage1/README.md`](../../learner-work/stage1/README.md)):
 
 ```bash
 mkdir -p learner-work/stage1/work
 cp learner-work/stage1/starter/*.yaml learner-work/stage1/work/
-# Edit the manifests in learner-work/stage1/work/, then verify:
+# Edit the manifests in learner-work/stage1/work/, then verify offline:
 bash learner-work/stage1/check.sh
 ```
+
+After step 3 has applied the fleet, apply your files with
+`kubectl apply -f learner-work/stage1/work/` and prove `booking-lab` answers
+`/readyz`. Applying them never replaces the live `booking` objects.
+
+Once Stage 1 verifies, `learner-work/stage1/mystery-faults.sh inject` breaks
+the airline in one of six unannounced ways for diagnosis practice
+(`hint`, `answer`, `verify`, `reset`).
 
 ### 3. Build and apply
 

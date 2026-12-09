@@ -30,11 +30,12 @@ Secret names and namespaces depend on the ingress/gateway controller and stage p
 
 ### Standard Repo Script (OpenSSL Self-Signed Wildcard)
 
-Every HTTPS stage provides `scripts/generate-certs.sh`:
+Stages 3–7 provide `stages/stage<N>/scripts/generate-certs.sh`. Stage 2 keeps its script with the Traefik substage: `stages/stage2/k8s/substages/03-traefik-ingress-tls/generate-certs.sh`.
 
 ```bash
 export KUBE_CONTEXT=kind-apollo11   # or kind-apollo11-dev
-bash scripts/generate-certs.sh      # pass --rotate to replace an existing Secret
+bash stages/stage2/k8s/substages/03-traefik-ingress-tls/generate-certs.sh   # Stage 2; pass --rotate to replace existing Secrets
+bash stages/stage5/scripts/generate-certs.sh                                # Stages 3–7 pattern
 ```
 
 Behavior:
@@ -56,13 +57,15 @@ If you want your OS and browser to trust `*.apollo.local` automatically without 
 mkcert -install
 mkcert -cert-file /tmp/apollo-mkcert.crt -key-file /tmp/apollo-mkcert.key '*.apollo.local' apollo.local
 
-# Use apollo-tls-secret (Stages 2–4) or apollo-edge-tls (Stages 5–7):
-kubectl --context "$KUBE_CONTEXT" -n apollo-airlines-apps create secret tls apollo-edge-tls \
+TLS_SECRET=apollo-tls-secret    # Stages 2–4; use apollo-edge-tls for Stages 5–7
+kubectl --context "$KUBE_CONTEXT" -n apollo-airlines-apps create secret tls "$TLS_SECRET" \
   --cert=/tmp/apollo-mkcert.crt --key=/tmp/apollo-mkcert.key --dry-run=client -o yaml | \
   kubectl --context "$KUBE_CONTEXT" apply -f -
 ```
 
 For Stage 2 Substage 3 (Traefik), also apply `apollo-tls-secret` into `apollo-airlines-ui`. Never commit `.key` files to Git.
+
+With mkcert, `tls.crt` is signed by the mkcert CA, so the `--cacert /tmp/apollo-ca.crt` checks in section 4 fail with exit 60. Use `--cacert "$(mkcert -CAROOT)/rootCA.pem"` instead.
 
 ---
 
@@ -123,4 +126,4 @@ In your browser at `https://frontend.apollo.local`, open DevTools **Network** an
 
 - **Break:** Delete the TLS Secret (`kubectl --context "$KUBE_CONTEXT" -n apollo-airlines-apps delete secret "$SECRET_NAME"`). The `:443` HTTPS listener stops serving valid TLS while the `:80` HTTP listener remains up.
   - **Traefik Substage 3 caveat:** Traefik pools Secrets across namespaces; to break Substage 3 TLS cleanly, delete `apollo-tls-secret` in **both** `apollo-airlines-apps` and `apollo-airlines-ui`.
-- **Recover:** Re-run `bash scripts/generate-certs.sh`, re-extract `/tmp/apollo-ca.crt`, and re-run the `curl --cacert` check above.
+- **Recover:** Re-run the stage's `generate-certs.sh` (Stage 2 path above), re-extract `/tmp/apollo-ca.crt`, and re-run the `curl --cacert` check above.

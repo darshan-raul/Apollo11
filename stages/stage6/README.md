@@ -6,7 +6,8 @@ description: "Instrument Apollo Airlines with Prometheus metrics, OpenTelemetry 
 > **Verification status:** Helm/dev **212/212** and Kustomize/dev **201/201** on
 > 2026-10-24 on the non-root images, with trace and log correlation and the
 > observability lab passing (`verification-runs/g1f-2026-10-24/`). Argo CD has not passed live
-> (G1d), and the ordered signal path has not been run live (G27).
+> (G1d). The ordered signal path ran live on 2026-10-24 (G27, 34/35: one first-trace
+> warm-up race in substage 5; see `docs/maintainers/verification-runs/g27-2026-10-24/`).
 > Hosted CI passed on 2026-10-24 and published all 18 images to GHCR as
 > `sha-<commit>` and `latest` (tracker G15). Release tag `v1.0.0` does not exist yet.
 
@@ -56,7 +57,7 @@ The `apollo-observability` namespace contains:
 | Alertmanager | `quay.io/prometheus/alertmanager:v0.28.1` | Alert routing, grouping, silences, and local webhook notification delivery |
 | Blackbox Exporter | `quay.io/prometheus/blackbox-exporter:v0.26.0` | Probes internal services and edge HTTPS ingress through the Envoy Gateway |
 | Grafana | `grafana/grafana:10.4.2` | Five provisioned dashboards and Prometheus/Loki/Tempo datasources |
-| OpenTelemetry Collector | `otel/opentelemetry-collector-contrib:0.99.0` | Per-node OTLP receiver and trace pipeline |
+| OpenTelemetry Collector | `otel/opentelemetry-collector-contrib:0.99.0` | OTLP receiver and trace pipeline. A DaemonSet behind a ClusterIP Service, so spans reach any node's Pod, not the local one |
 | Tempo | `grafana/tempo:2.3.1` | Trace storage and query API |
 | Loki | `grafana/loki:2.9.8` | Kubernetes log storage and query API |
 | Alloy | `grafana/alloy:v1.18.0` | Per-node Kubernetes log collection; replaces end-of-life Promtail |
@@ -245,3 +246,13 @@ publishes this stage's images to GHCR as `sha-<commit>` and `latest`
 (tracker G15).
 
 Follow [alert delivery, edge probes and correlation](OBSERVABILITY.md) for the new observability exercises.
+
+## Known observability limits
+
+- Loki sets `retention_period` but not `compactor.retention_enabled`, so log chunks are never deleted and the 1Gi PVC grows.
+- Alertmanager is a plain Deployment with no config reloader. After a ConfigMap change, `POST /-/reload` in the Pod or restart it.
+- `identity` labels requests to unmatched routes with the raw URL path, so 404 scans create one series per URL.
+- No cluster metrics (kube-state-metrics, node-exporter, cAdvisor) are collected.
+- `amtool` is not in `mise.toml`. Run it in the Alertmanager Pod with `kubectl exec`.
+
+The learner runbooks under `docs/operate/` in the docs site (Prometheus, alerting, Grafana, Collector/Loki/Tempo) work around each of these.
