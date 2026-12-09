@@ -507,6 +507,7 @@ kubectl exec -n apollo-airlines-apps identity-db-0 -- \
   psql -U postgres -d identity -c \
   "INSERT INTO users (email, password_hash) VALUES ('test@x.com', 'x');"
 kubectl delete pod -n apollo-airlines-apps identity-db-0
+kubectl wait --for=create pod/identity-db-0 -n apollo-airlines-apps --timeout=60s
 kubectl wait --for=condition=Ready pod/identity-db-0 -n apollo-airlines-apps --timeout=60s
 kubectl exec -n apollo-airlines-apps identity-db-0 -- \
   psql -U postgres -d identity -c "SELECT email FROM users WHERE email = 'test@x.com';"
@@ -525,6 +526,7 @@ kubectl exec -n apollo-airlines-apps identity-db-0 -- \
 kubectl exec -n apollo-airlines-apps redis-0 -- redis-cli SET lab:persist ok
 sleep 2
 kubectl delete pod -n apollo-airlines-apps redis-0
+kubectl wait --for=create pod/redis-0 -n apollo-airlines-apps --timeout=60s
 kubectl wait --for=condition=Ready pod/redis-0 -n apollo-airlines-apps --timeout=60s
 kubectl exec -n apollo-airlines-apps redis-0 -- redis-cli GET lab:persist
 # "ok"
@@ -537,9 +539,11 @@ Pod deletion preserves the PVC, whereas **PVC deletion destroys the underlying `
 
 ```bash
 kubectl scale statefulset/flight-db -n apollo-airlines-apps --replicas=0
-kubectl delete pvc pg-data-flight-db-0 -n apollo-airlines-apps
+kubectl wait --for=delete pod/flight-db-0 -n apollo-airlines-apps --timeout=90s
+kubectl delete pvc pg-data-flight-db-0 -n apollo-airlines-apps --wait=true
 kubectl scale statefulset/flight-db -n apollo-airlines-apps --replicas=1
-kubectl wait --for=condition=Ready pod/flight-db-0 -n apollo-airlines-apps --timeout=60s
+kubectl wait --for=create pod/flight-db-0 -n apollo-airlines-apps --timeout=60s
+kubectl wait --for=condition=Ready pod/flight-db-0 -n apollo-airlines-apps --timeout=120s
 
 # Entrypoint hook recreated the tables, but seeded rows are gone (0):
 kubectl exec -n apollo-airlines-apps flight-db-0 -- \
@@ -553,6 +557,8 @@ kubectl exec -n apollo-airlines-apps flight-db-0 -- \
   psql -U postgres -d flight -tAc 'SELECT count(*) FROM flights;'
 # 186
 ```
+
+Re-seeding restores demo rows only. To bring back real data (bookings, new users) from a `pg-backups` dump, drop and recreate the database before replaying: the new volume has already run `init.sql`, so a plain replay stops at `relation "…" already exists`. See the docs runbook "Operate PostgreSQL, Redis and PVCs" (`docs/operate/postgres-and-pvcs.md` in the apollo11-docs repo), Task 3.
 
 ### Logical backup & restore (`pg_dump`)
 

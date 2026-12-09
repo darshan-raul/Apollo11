@@ -1,0 +1,19 @@
+# learner-work/launchpad — run your search image next to the Launchpad stack.
+# This is a separate Compose project. It joins the network the Launchpad project
+# created, so `flight` resolves by name. Start Launchpad first.
+services:
+  search-lab:
+    build:
+      context: ./search            # TODO: confirm the build context
+    # TODO: publish container port 8083 on host port 18083 (8083 is taken by Launchpad's search)
+    environment:
+      # TODO: FLIGHT_SERVICE_URL pointing at the flight service by name
+      # TODO: PORT as a quoted string
+    # TODO: read-only root filesystem, a /tmp tmpfs, drop all capabilities,
+    #       and no-new-privileges (copy the four keys Launchpad uses)
+    # TODO: a healthcheck that GETs http://127.0.0.1:8083/readyz with wget
+    # TODO: attach to the network below
+
+networks:
+  launchpad:
+    # TODO: mark the network as external and give its real name (docker network ls)

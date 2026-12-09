@@ -56,16 +56,24 @@ MetalLB IP pool in this stage uses `172.18.0.50–172.18.0.100` to
 leave a clear gap. If you change the kind network in
 `stages/ignition/kind-config.yaml`, update the pool range to match.
 
-### "What about the Traefik dashboard in set 2?"
+### "What about the Traefik dashboard?"
 
-The dashboard was originally added to set 2 in this session, then
-moved out into set 3 in the restage. The dashboard requires Traefik
-CRDs (`traefik.io/v1alpha1`) to be installed before the
-`IngressRoute` resource can be created. Set 3's `apply.sh` does this
-from the upstream `traefik/v3.1` URL. The dashboard also requires
-the Traefik controller to be started with `--configFile` and
-`--providers.kubernetescrd` — those flags are baked into set 3's
-`01-traefik-daemonset.yaml`. The static config (`00-traefik-config.yaml`)
-explicitly enables the dashboard and the local API. Set 2 (and set 4)
-don't have any of that — they only use the Ingress provider, which
-works with CLI-only Traefik.
+Neither substage 3 nor substage 4 ships the Traefik dashboard. An earlier
+draft planned it for set 3 (Traefik CRDs, `--providers.kubernetescrd`,
+`--configFile`, an `IngressRoute` and a `00-traefik-config.yaml`), but none
+of that is in the current tree. `03-traefik-ingress-tls/01-traefik-daemonset.yaml`
+runs only `--providers.kubernetesingress`, the `web`/`websecure`
+entrypoints, `--log.level=INFO` and `--accesslog=true`, and `apply.sh`
+installs no Traefik CRDs. The learner docs (`docs/operate/ingress-and-gateway.md`
+in apollo11-docs) show a temporary, read-only dashboard via
+`--api.insecure=true` plus `kubectl port-forward ds/traefik 8080:8080`,
+restored by re-applying the DaemonSet manifest.
+
+### "Traefik returns 404, not 503, for a backend with no endpoints"
+
+Traefik's Kubernetes Ingress provider defaults to
+`allowEmptyServices: false`, so an Ingress whose Service has no ready
+endpoints is dropped and clients get 404 (same as an unknown host). Only
+`--providers.kubernetesingress.allowEmptyServices=true` produces 503. The
+DaemonSet does not set it. Envoy Gateway (set 5) returns 404 for no route
+and 503 for no healthy upstream.

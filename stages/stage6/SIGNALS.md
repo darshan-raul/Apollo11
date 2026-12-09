@@ -1,8 +1,8 @@
 # Add one observability signal at a time
 
-This is the ordered learning path. The existing full-stack installer remains
-available for maintainer verification. The ordered path is implemented but
-requires a clean runtime lifecycle before it replaces that verified snapshot.
+This is the ordered learning path. The full-stack installer remains available
+for maintainer verification. The ordered path ran live on 2026-10-24 (G27:
+34/35, the one failure a first-trace warm-up race in substage 5).
 Run from `stages/stage6`. Python 3 is needed for the standard-library manifest
 selector; Helm or kubectl/Kustomize renders remain independently inspectable.
 

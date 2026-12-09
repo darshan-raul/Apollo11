@@ -25,6 +25,22 @@ This stage takes everything you built in [Stage 2 set 5](../stage2/set5-envoy-ga
 
 Nothing else. The 10 workloads, the 4 StatefulSets, the 3 seed Jobs, the schema, the seed data — all run unmodified from `stages/stage3/`.
 
+> [!WARNING]
+> **Known defect: the Terraform root module does not validate.** Terraform loads only
+> the `.tf` files in `terraform/`. `outputs.tf` and `providers.tf` reference `module.eks`
+> and `module.vpc`, but no root file declares a `module` block for `cluster/`, `network/`,
+> `storage/` or `gateway/`, so those directories are never loaded.
+> `terraform -chdir=stages/eks/terraform init -backend=false && terraform -chdir=stages/eks/terraform validate`
+> is expected to fail with `Error: Reference to undeclared module ... No module call named "eks" is declared in the root module.`,
+> and `up.sh` cannot create the cluster. Separately (unverified), `cluster/eks.tf` pins
+> `terraform-aws-modules/eks` `~> 21.0` but still uses the v20 argument names `cluster_addons`
+> and `cluster_security_group_additional_rules`, which v21 renamed to `addons` and
+> `security_group_additional_rules`. Further caveats:
+> - A fresh EKS cluster may still have a legacy `gp2` StorageClass. The accurate claim is "no default, CSI-backed class".
+> - The Pod Identity association for `eks-pod-identity-agent` is circular; AWS attaches that policy to the node role.
+>
+> Recorded in the learner docs (`apollo11-docs/docs/eks.md`, defects 6–7). Do not run the scripts until these are fixed.
+
 ---
 
 ## When to use this stage

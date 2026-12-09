@@ -120,6 +120,13 @@ every 30s (or add 4 pods per 30s, whichever is greater). scaleDown waits
 5 minutes after a CPU dip before killing a pod — without this, a brief
 dip would cause a pod kill and a subsequent re-spawn, wasting work.
 
+Replica ownership: `templates/apps/search.yaml` still renders
+`replicas: {{ $appCfg.replicas }}`, so every `helm upgrade` (including
+`apply.sh`) resets search to `apps.search.replicas` until the HPA raises it
+again. The Argo CD Applications avoid this with `ignoreDifferences` on
+`/spec/replicas`. When deploying with Helm during a peak, pass the live count:
+`--set apps.search.replicas=$(kubectl get deploy search -n apollo-airlines-apps -o jsonpath='{.spec.replicas}')`.
+
 The HPA controller needs the `metrics.k8s.io` API to compute CPU%. On
 a fresh kind cluster this is **not installed by default** — the chart
 bundles the upstream metrics-server manifest and `apply.sh` installs it
@@ -163,8 +170,12 @@ usage, but does NOT mutate the Deployment. The operator workflow:
 1. HPA scales replicas (immediate response to load)
 2. VPA observes per-pod usage over time
 3. `kubectl describe vpa search-vpa` shows the `Recommendation` block
-4. Operator reads the recommendation, updates the chart's
-   `tiers.default.cpu/memory` (or per-service tier), `helm upgrade`
+4. Operator reads the recommendation and changes search's requests, then
+   `helm upgrade`. Caution: search's requests come from `tiers.default`, which
+   `flight` also uses, and `values.schema.json` only accepts the existing tier
+   names. Editing `tiers.default` resizes flight too. Test a search-only value
+   with `kubectl set resources deploy/search ...` (reverted by the next
+   `helm upgrade`) until the chart has a per-service override.
 
 Stage 7 installs the VPA recommender and updater in `kube-system`. It omits the
 admission webhook because `updateMode: Off` never mutates pod requests; adding
@@ -247,10 +258,14 @@ would make the skew 2 and it stays Pending. `Honor` counts only nodes whose
 taints search tolerates: the two workers, including the lab's tainted
 search-pool worker.
 
-`scripts/scaling-lab.sh` makes all three policies observable. It labels and
-taints one worker, restarts search, drives HPA scale-out, proves the resulting
-replicas span at least two workers, observes scale-in, and removes the temporary
-node metadata.
+`scripts/scaling-lab.sh` drives real in-cluster HTTP load (a temporary
+`search-load` Deployment running `wget` loops), waits until search's ready
+replicas exceed `minReplicas`, prints the Pods with `-o wide`, and waits for
+scale-in. It does not label, taint or restart anything, and it does not assert
+the spread: read the `NODE` column. Its cleanup removes any leftover
+`workload=search:NoSchedule` taint or `apollo11.io/search-pool` label, so it
+can also undo a manual dedicated-node experiment (see the docs' "Operate: HPA
+and VPA" page, Task 6).
 
 ---
 
@@ -295,7 +310,7 @@ The 4 Go services and 1 Python service were unchanged except search:
 
 - `scripts/apply.sh`: mode-aware Helm/Kustomize installer; pre-installs metrics-server and, outside dev, VPA before submitting their dependent resources.
 - `scripts/verify.sh`: Stage 6 contract plus Stage 7 HPA, VPA, priority, scheduling, MISS→HIT, TTL, and cache-metric checks.
-- `scripts/scaling-lab.sh`: reversible worker label/taint plus real HTTP load; proves HPA scale-out, topology spread, and scale-in.
+- `scripts/scaling-lab.sh`: temporarily lowers the HPA target, runs real in-cluster HTTP load, waits for scale-out above `minReplicas` and scale-in, and restores the HPA; `cleanup` also clears any leftover search-pool label/taint.
 - `scripts/teardown.sh`: removes Stage 7 controllers symmetrically; `--purge` also removes namespaces, PVCs, access-stack resources, and related CRDs.
 
 ---

@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: booking
+  name: booking-lab
   namespace: apollo-airlines
 spec:
-  # TODO: Set replicas to 2
+  # TODO: two replicas
   replicas: 1
   selector:
     matchLabels:
@@ -12,16 +12,16 @@ spec:
   template:
     metadata:
       labels:
-        # TODO: Must match spec.selector.matchLabels and the Service selector
+        # TODO: must match spec.selector.matchLabels and the Service selector
         app: CHANGE_ME
     spec:
-      # TODO: Set serviceAccountName to booking
+      # TODO: run as the existing booking ServiceAccount
       containers:
         - name: booking
-          # TODO: Use apollo11/booking:latest with IfNotPresent pull policy
           image: apollo11/booking:CHANGE_ME
           ports:
-            # TODO: Booking listens on port 8082
             - containerPort: 8080
-          # TODO: Load booking-config via envFrom (configMapRef)
-          # TODO: Add livenessProbe (/healthz on 8082) and readinessProbe (/readyz on 8082)
+          # TODO: load non-secret config from booking-lab-config (kubectl explain deployment.spec.template.spec.containers.envFrom)
+          # TODO: add POSTGRES_PASSWORD and JWT_SECRET from Secret apollo-airlines-secrets,
+          #       and DATABASE_URL built from $(POSTGRES_PASSWORD). Order matters.
+          # TODO: livenessProbe and readinessProbe (paths and port are in the README)

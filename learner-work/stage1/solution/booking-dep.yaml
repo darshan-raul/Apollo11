@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: booking
+  name: booking-lab
   namespace: apollo-airlines
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: booking
+      app: booking-lab
   template:
     metadata:
       labels:
-        app: booking
+        app: booking-lab
     spec:
       serviceAccountName: booking
       containers:
@@ -22,7 +22,22 @@ spec:
             - containerPort: 8082
           envFrom:
             - configMapRef:
-                name: booking-config
+                name: booking-lab-config
+          env:
+            # Secrets stay in the shared Stage 1 Secret; only non-secret config moves to booking-lab-config.
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: apollo-airlines-secrets
+                  key: POSTGRES_PASSWORD
+            # $(POSTGRES_PASSWORD) expands only because it is declared earlier in this list.
+            - name: DATABASE_URL
+              value: "postgresql://postgres:$(POSTGRES_PASSWORD)@booking-db:5432/booking?sslmode=disable"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: apollo-airlines-secrets
+                  key: JWT_SECRET
           livenessProbe:
             httpGet:
               path: /healthz

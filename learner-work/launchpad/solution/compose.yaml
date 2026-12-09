@@ -1,0 +1,29 @@
+# Reference solution: learner-work/launchpad (search service).
+services:
+  search-lab:
+    build:
+      context: ./search
+    ports:
+      - "18083:8083"
+    environment:
+      FLIGHT_SERVICE_URL: http://flight:8081
+      PORT: "8083"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8083/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - launchpad
+
+networks:
+  launchpad:
+    external: true
+    name: launchpad_apollo-airlines
